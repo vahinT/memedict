@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meme • Slang Dictionary — Lofi Edition</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #f3e9ff;
+      --bg2: #e6f7ff;
+      --card: rgba(255,255,255,0.75);
+      --muted: #6b7280;
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.5);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(124,58,237,0.06), transparent 6%),
+                  radial-gradient(900px 500px at 90% 80%, rgba(34,211,238,0.04), transparent 6%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:#0f172a;
+      padding:20px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      gap:20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:920px;
+      backdrop-filter: blur(6px);
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+      display:grid;place-items:center;color:white;font-weight:800;font-size:20px;
+      box-shadow: 0 6px 18px rgba(12,12,20,0.12);
+    }
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .search {
+      width:100%;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    input[type="search"]{
+      width:100%;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(15,23,42,0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+      font-size:15px;
+      outline:none;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+    }
+    input[type="search"]::placeholder{color:var(--muted)}
+    .btn {
+      padding:10px 12px;
+      border-radius:10px;
+      border: 1px solid rgba(15,23,42,0.06);
+      background: var(--card);
+      font-weight:600;
+      cursor:pointer;
+      font-size:14px;
+    }
+    .btn.ghost { background: transparent; border: 1px dashed rgba(15,23,42,0.06); }
+
+    /* grid */
+    main{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+
+    .meta {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* cards */
+    ul.cards{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+    }
+    @media (max-width:720px){
+      ul.cards{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:stretch;}
+      .controls{justify-content:space-between}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7));
+      padding:14px;
+      border-radius:var(--radius);
+      box-shadow: 0 8px 30px rgba(12,12,20,0.05);
+      border: 1px solid rgba(255,255,255,0.6);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 50px rgba(12,12,20,0.08) }
+
+    .term-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+    .term{
+      display:flex;align-items:center;gap:10px;
+    }
+    .badge{
+      padding:6px 10px;border-radius:10px;font-weight:700;
+      background: linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.08));
+      font-size:15px;
+      color: #0f172a;
+      min-width:54px;text-align:center;
+    }
+    .term-title{font-weight:700;font-size:16px}
+    .part{font-size:12px;color:var(--muted);}
+
+    .definition{font-size:14px;color:#0f172a;margin:0}
+    .example{font-size:13px;color:var(--muted);font-style:italic;margin:0}
+
+    .card-footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(15,23,42,0.04);color:var(--muted)}
+
+    .small {font-size:13px;color:var(--muted)}
+
+    mark{
+      background: linear-gradient(90deg, rgba(250,204,21,0.28), rgba(250,204,21,0.18));
+      padding: 0 3px;
+      border-radius:4px;
+      color: #0f172a;
+    }
+
+    .controls-right{display:flex;gap:8px;align-items:center}
+
+    /* add form */
+    .add-panel{
+      padding:12px;border-radius:12px;border:1px dashed rgba(15,23,42,0.04);background:rgba(255,255,255,0.5);
+      display:grid;gap:8px;
+    }
+    input, textarea{font-family:inherit}
+    .mini{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">MS</div>
+        <div>
+          <h1>Meme • Slang Dictionary — Lofi</h1>
+          <p class="lead">Quick lookup for memes, slang & internet shorthand.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div style="min-width:260px" class="search">
+          <input id="search" type="search" placeholder="Search term, meaning, example, tag..." aria-label="Search slang">
+        </div>
+        <button id="addToggle" class="btn ghost" title="Add a new entry">Add</button>
+        <button id="resetBtn" class="btn" title="Reset to defaults">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="meta">
+        <div class="small" id="count">Showing 0 entries</div>
+        <div class="small">Tip: type to filter • tap a card to expand</div>
+      </div>
+
+      <div id="addPanel" class="add-panel" style="display:none">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="newTerm" placeholder="Term (e.g. yeet)" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06)" />
+          <input id="newPart" placeholder="Part (phrase / interjection)" style="width:150px;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06)" />
+        </div>
+        <textarea id="newDef" rows="2" placeholder="Definition" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06)"></textarea>
+        <input id="newExample" placeholder="Example (optional)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06)" />
+        <input id="newTags" placeholder="Tags (comma separated)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06)" />
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button id="addSave" class="btn">Save</button>
+          <button id="addCancel" class="btn ghost">Cancel</button>
+        </div>
+      </div>
+
+      <ul id="cards" class="cards" aria-live="polite"></ul>
+
+      <footer>
+        Built for fun • Save this file as <code>index.html</code> and host on GitHub Pages or any static host.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // --- Sample preset entries (includes your list + a few extras) ---
+    const DEFAULT_ENTRIES = [
+      { term: "67", part: "num/term", tags:["meme","number"], definition: "Used in various meme contexts online — often as a random numeric reference or inside jokes among specific communities.", example: "I made level 67 energy." },
+      { term: "69", part: "num/slang", tags:["mature","joke"], definition: "A sexual joke/meme referencing mutual oral sex; used widely as juvenile humor in meme culture.", example: "He said 69 and the chat lost it." },
+      { term: "Bruh", part: "interjection", tags:["reaction","casual"], definition: "A deadpan reaction expressing disbelief, exasperation, or mild amusement.", example: "Bruh, you really did that?" },
+      { term: "Lol", part: "acronym", tags:["laugh","text"], definition: "Laughing out loud — used to indicate amusement in text.", example: "Lol that's hilarious." },
+      { term: "Lmao", part: "acronym", tags:["laugh","text"], definition: "Laughing my (expletive) off — stronger than 'lol' for bigger laughs.", example: "Lmao I can't stop laughing." },
+      { term: "Skibidi", part: "meme/sound", tags:["viral","song"], definition: "Originates from viral music / video memes — often used as a playful or absurd reference.", example: "That track goes full skibidi." },
+      { term: "Fanumtax", part: "slang", tags:["community","meme"], definition: "Community-specific slang (used in some online circles). Meaning depends on context; often a playful or coined term.", example: "That's definitely fanumtax energy." },
+      { term: "BigBack", part: "meme/term", tags:["phrase","meme"], definition: "Used to describe a powerful comeback, big return, or strong presence.", example: "After the break, they made a BigBack." },
+      { term: "Yap", part: "verb/sound", tags:["talk"], definition: "To talk a lot (often annoyingly); from 'yap' — short bark-like chat.", example: "Stop yapping and listen." },
+      { term: "Cheezburger", part: "meme/brand", tags:["lolcats","classic"], definition: "Reference to the early internet meme site 'I Can Has Cheezburger?', associated with lolcats and meme culture.", example: "That photo's a classic cheezburger meme." },
+
+      // a few helpful extras
+      { term: "sus", part: "adjective", tags:["short","among us"], definition: "Short for suspicious; calling someone shady.", example: "He's acting sus." },
+      { term: "yeet", part: "verb/interjection", tags:["action","exclaim"], definition: "To throw something forcefully OR an exclamation of excitement.", example: "Yeet! I made it." },
+      { term: "no cap", part: "phrase", tags:["truth","slang"], definition: "Means 'no lie' or 'seriously'; used to emphasize honesty.", example: "This is the best, no cap." }
+    ];
+
+    // --- state & storage ---
+    const STORAGE_KEY = "meme_slang.entries.v1";
+    let entries = loadEntries();
+
+    const cardsEl = document.getElementById("cards");
+    const searchEl = document.getElementById("search");
+    const countEl = document.getElementById("count");
+    const addToggle = document.getElementById("addToggle");
+    const addPanel = document.getElementById("addPanel");
+    const addSave = document.getElementById("addSave");
+    const addCancel = document.getElementById("addCancel");
+    const addTerm = document.getElementById("newTerm");
+    const addPart = document.getElementById("newPart");
+    const addDef = document.getElementById("newDef");
+    const addExample = document.getElementById("newExample");
+    const addTags = document.getElementById("newTags");
+    const resetBtn = document.getElementById("resetBtn");
+
+    // init
+    render(entries);
+
+    // ----- functions -----
+    function loadEntries(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(raw) return JSON.parse(raw);
+      } catch(e){ /* ignore */ }
+      // deep clone default
+      return JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
+    }
+
+    function saveEntries(){
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch(e){}
+    }
+
+    function sanitizeHTML(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+    }
+
+    function highlight(text, q){
+      if(!q) return sanitizeHTML(text);
+      const safe = sanitizeHTML(text);
+      // simple case-insensitive highlight
+      const re = new RegExp('(' + escapeRegExp(q) + ')', 'ig');
+      return safe.replace(re, '<mark>$1</mark>');
+    }
+
+    function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    function render(list){
+      const q = (searchEl.value || "").trim();
+      const filtered = list.filter(e => {
+        if(!q) return true;
+        const lf = q.toLowerCase();
+        return (e.term||"").toLowerCase().includes(lf)
+            || (e.definition||"").toLowerCase().includes(lf)
+            || (e.example||"").toLowerCase().includes(lf)
+            || ((e.tags||[]).join(" ").toLowerCase().includes(lf));
+      });
+
+      cardsEl.innerHTML = filtered.map(e => {
+        return `
+          <li class="card" data-term="${sanitizeHTML(e.term)}">
+            <div class="term-row">
+              <div class="term">
+                <div class="badge">${sanitizeHTML(e.term)}</div>
+                <div>
+                  <div class="term-title">${highlight(e.term, q)}</div>
+                  <div class="part">${sanitizeHTML(e.part || "—")}</div>
+                </div>
+              </div>
+              <div class="controls-right">
+                <button class="btn copyBtn" data-term="${sanitizeHTML(e.term)}">Copy</button>
+                <button class="btn shareBtn" data-term="${sanitizeHTML(e.term)}">Share</button>
+              </div>
+            </div>
+            <p class="definition">${highlight(e.definition || "—", q)}</p>
+            ${e.example ? `<p class="example">“${highlight(e.example, q)}”</p>` : ""}
+            <div class="card-footer">
+              ${(e.tags||[]).map(t => `<span class="tag">${sanitizeHTML(t)}</span>`).join(" ")}
+              <div style="flex:1"></div>
+              <small class="mini">source: ${e.source || "preset"}</small>
+            </div>
+          </li>`;
+      }).join("");
+
+      countEl.textContent = `Showing ${filtered.length} / ${entries.length} entries`;
+
+      // hook up copy/share handlers
+      document.querySelectorAll(".copyBtn").forEach(b => b.addEventListener("click", onCopy));
+      document.querySelectorAll(".shareBtn").forEach(b => b.addEventListener("click", onShare));
+      // card tap expand (toggle example highlight)
+      document.querySelectorAll(".card").forEach(c => {
+        c.addEventListener("click", (ev) => {
+          // ignore clicks on buttons inside card
+          if(ev.target.closest("button")) return;
+          c.classList.toggle("expanded");
+        });
+      });
+    }
+
+    // handlers
+    searchEl.addEventListener("input", () => render(entries));
+    addToggle.addEventListener("click", () => {
+      addPanel.style.display = addPanel.style.display === "none" ? "grid" : "none";
+      if(addPanel.style.display !== "none") addTerm.focus();
+    });
+    addCancel.addEventListener("click", () => {
+      addPanel.style.display = "none";
+      clearAdd();
+    });
+
+    addSave.addEventListener("click", () => {
+      const term = (addTerm.value || "").trim();
+      const part = (addPart.value || "slang").trim();
+      const def = (addDef.value || "").trim();
+      if(!term || !def) { alert("Please provide a term and definition."); return; }
+      const example = (addExample.value || "").trim();
+      const tags = (addTags.value || "").split(",").map(t => t.trim()).filter(Boolean);
+      const entry = { term, part, definition: def, example, tags, source: "user" };
+      entries.unshift(entry);
+      saveEntries();
+      render(entries);
+      addPanel.style.display = "none";
+      clearAdd();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if(!confirm("Reset dictionary to original preset entries? This will remove your added entries.")) return;
+      entries = JSON.parse(JSON.stringify(DEFAULT_ENTRIES));
+      saveEntries();
+      render(entries);
+    });
+
+    function clearAdd(){
+      addTerm.value = ""; addPart.value = ""; addDef.value = ""; addExample.value = ""; addTags.value = "";
+    }
+
+    function onCopy(ev){
+      ev.stopPropagation();
+      const t = ev.currentTarget.dataset.term;
+      const entry = entries.find(e => e.term === t) || {};
+      const clipboard = `${entry.term} — ${entry.definition}${entry.example ? " — " + entry.example : ""}`;
+      navigator.clipboard?.writeText(clipboard).then(() => {
+        showToast("Copied to clipboard");
+      }, () => { showToast("Could not copy"); });
+    }
+
+    function onShare(ev){
+      ev.stopPropagation();
+      const t = ev.currentTarget.dataset.term;
+      const entry = entries.find(e => e.term === t) || {};
+      const url = new URL(window.location.href);
+      url.searchParams.set("term", entry.term);
+      if(navigator.share){
+        navigator.share({ title: entry.term, text: entry.definition, url: url.toString() }).catch(()=>{/*ignore*/});
+      } else {
+        navigator.clipboard?.writeText(url.toString()).then(() => showToast("Link copied"), () => showToast("Couldn't copy link"));
+      }
+    }
+
+    // toast
+    let toastTimer = null;
+    function showToast(msg){
+      const el = document.createElement("div");
+      el.textContent = msg;
+      el.style.position = "fixed";
+      el.style.left = "50%";
+      el.style.transform = "translateX(-50%)";
+      el.style.bottom = "22px";
+      el.style.padding = "10px 14px";
+      el.style.background = "rgba(15,23,42,0.9)";
+      el.style.color = "white";
+      el.style.borderRadius = "8px";
+      el.style.boxShadow = "0 8px 30px rgba(12,12,20,0.2)";
+      el.style.zIndex = 9999;
+      document.body.appendChild(el);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.remove(), 1600);
+    }
+
+    // handle ?term= query param to auto-search
+    (function initFromQuery(){
+      const params = new URLSearchParams(location.search);
+      const q = params.get("term") || params.get("q");
+      if(q){
+        searchEl.value = q;
+        render(entries);
+        // scroll to first result after short delay
+        setTimeout(() => {
+          const first = document.querySelector(".card");
+          if(first) first.scrollIntoView({behavior:"smooth", block:"center"});
+        }, 300);
+      }
+    })();
+
+  </script>
+</body>
+</html>
